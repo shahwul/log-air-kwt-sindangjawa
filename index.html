@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B6B3A">
+  <title>Log Digital Air &amp; Jadwal Penyiraman KWT — Desa Sindangjawa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke isi utama</a>
+
+  <div class="print-header" aria-hidden="true">
+    <h1 id="print-kwt-title">KWT MELATI SINDANGJAWA — DESA SINDANGJAWA</h1>
+    <p id="print-kwt-sub">Kec. Dukupuntang, Kab. Cirebon</p>
+    <p id="print-meta"></p>
+  </div>
+
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 class="brand-title" id="header-title">KWT Melati Sindangjawa</h1>
+          <p class="brand-sub" id="header-sub">Kebun KWT · Desa Sindangjawa</p>
+        </div>
+      </div>
+
+      <div class="status-group">
+        <span id="sync-pill" class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="sync-pill-text">Tersimpan di perangkat</span>
+        </span>
+        <button type="button" id="btn-header-sync" class="btn btn-secondary btn-sm" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span>Sinkron</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="app-nav no-print" aria-label="Menu utama">
+      <div class="nav-inner" role="tablist">
+        <p class="nav-section-label">Kebun KWT</p>
+        <button type="button" class="nav-btn" role="tab" id="tab-beranda" aria-selected="true" aria-controls="panel-beranda" data-tab="beranda">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </span>
+          <span>Hari Ini</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-jadwal" aria-selected="false" aria-controls="panel-jadwal" data-tab="jadwal">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </span>
+          <span>Jadwal Piket</span>
+        </button>
+        <button type="button" class="nav-btn" role="tab" id="tab-rekap" aria-selected="false" aria-controls="panel-rekap" data-tab="rekap">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/>
+              <path d="M18 17V9"/>
+              <path d="M13 17V5"/>
+              <path d="M8 17v-3"/>
+            </svg>
+          </span>
+          <span>Riwayat &amp; Rekap</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content" class="app-main" tabindex="-1">
+      <!-- TAB 1: HARI INI & CATAT PENYIRAMAN -->
+      <section id="panel-beranda" class="panel" role="tabpanel" aria-labelledby="tab-beranda">
+        <!-- Kartu Piket Hari Ini (Paling Atas) -->
+        <div class="card duty-hero no-print">
+          <div class="card-header">
+            <div>
+              <p class="duty-eyebrow" id="today-date-label">Hari ini</p>
+              <h2 class="card-title">Piket Penyiraman Hari Ini</h2>
+              <p class="card-desc" id="today-water-summary">Memuat kondisi air terakhir</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-jump-catat">Tulis catatan manual</button>
+          </div>
+          <div id="today-duty-grid" class="shift-grid"></div>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- Form Cepat Catat Penyiraman -->
+          <div class="card no-print" id="card-catat">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Catat Penyiraman Kebun</h2>
+                <p class="card-desc">Isi seusai menyiram bedeng dan periksa air toren</p>
+              </div>
+            </div>
+
+            <div id="log-error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+              <h3 class="error-summary-title">Periksa kembali isian berikut</h3>
+              <ul id="log-error-list"></ul>
+            </div>
+
+            <form id="form-log" class="form-stack" novalidate>
+              <div class="field-grid cols-2">
+                <div class="field">
+                  <label for="log-date">Tanggal <span class="req">*</span></label>
+                  <input id="log-date" name="tanggal" type="date" class="input" required>
+                </div>
+                <div class="field">
+                  <label for="log-time">Jam siram <span class="req">*</span></label>
+                  <input id="log-time" name="waktu" type="time" class="input num" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Sesi penyiraman <span class="req">*</span></label>
+                <div class="segmented" role="group" aria-label="Sesi penyiraman">
+                  <button type="button" class="seg-btn" id="shift-pagi" aria-pressed="true">Pagi</button>
+                  <button type="button" class="seg-btn" id="shift-sore" aria-pressed="false">Sore</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="log-member">Petugas penyiram <span class="req">*</span></label>
+                <div class="inline-row">
+                  <select id="log-member" name="memberId" class="select" required></select>
+                  <button type="button" class="btn btn-secondary" id="btn-quick-member">Anggota baru</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="section-bar">
+                  <label>Bedeng / tanaman yang disiram <span class="req">*</span></label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-select-all-plots">Pilih semua bedeng</button>
+                </div>
+                <div id="log-plots" class="plot-tile-grid" tabindex="-1"></div>
+              </div>
+
+              <div class="field">
+                <label>Kondisi ketersediaan air <span class="req">*</span></label>
+                <div id="water-status-group" class="water-status-grid" role="radiogroup" aria-label="Kondisi ketersediaan air" tabindex="-1">
+                  <label class="water-option is-lancar">
+                    <input type="radio" name="statusAir" value="LANCAR" checked>
+                    <span class="water-option-body">
+                      <span class="water-option-head">
+                        <span class="water-dot is-lancar" aria-hidden="true"></span>
+                        <span>Lancar</span>
+                      </span>
+                      <span class="water-option-sub">Air toren &amp; selang mengalir cukup</span>
+                    </span>
+                  </label>
+                  <label class="water-option is-terbatas">
+                    <input type="radio" name="statusAir" value="TERBATAS">
+                    <span class="water-option-body">
+                      <span class="water-option-head">
+                        <span class="water-dot is-terbatas" aria-hidden="true"></span>
+                        <span>Terbatas</span>
+                      </span>
+                      <span class="water-option-sub">Aliran kecil, siram hemat</span>
+                    </span>
+                  </label>
+                  <label class="water-option is-kering">
+                    <input type="radio" name="statusAir" value="KERING">
+                    <span class="water-option-body">
+                      <span class="water-option-head">
+                        <span class="water-dot is-kering" aria-hidden="true"></span>
+                        <span>Kering</span>
+                      </span>
+                      <span class="water-option-sub">Toren atau sumur kosong</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-grid cols-2">
+                <div class="field">
+                  <label for="log-duration">Durasi penyiraman (menit) <span class="req">*</span></label>
+                  <input id="log-duration" name="durasiMenit" type="text" inputmode="numeric" class="input num" placeholder="25" required>
+                  <div class="chip-row" aria-label="Pilih cepat durasi">
+                    <button type="button" class="chip-btn" data-set-duration="15">15 mnt</button>
+                    <button type="button" class="chip-btn" data-set-duration="25">25 mnt</button>
+                    <button type="button" class="chip-btn" data-set-duration="40">40 mnt</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="log-volume">Estimasi air (liter, opsional)</label>
+                  <input id="log-volume" name="estimasiLiter" type="text" inputmode="numeric" class="input num" placeholder="100">
+                  <div class="chip-row" aria-label="Pilih cepat estimasi air">
+                    <button type="button" class="chip-btn" data-set-volume="50">50 L</button>
+                    <button type="button" class="chip-btn" data-set-volume="100">100 L</button>
+                    <button type="button" class="chip-btn" data-set-volume="200">200 L</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="log-note">Catatan singkat (opsional)</label>
+                <input id="log-note" name="catatan" type="text" class="input" placeholder="Misal: toren tinggal setengah, kran bocor ringan">
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="btn-submit-log">Simpan penyiraman</button>
+            </form>
+          </div>
+
+          <!-- Riwayat Penyiraman Terbaru -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Catatan Terbaru</h2>
+                <p class="card-desc">8 penyiraman terakhir yang tertulis di buku kebun</p>
+              </div>
+            </div>
+            <div id="recent-logs-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: JADWAL PIKET MINGGUAN & DATA KEBUN -->
+      <section id="panel-jadwal" class="panel" role="tabpanel" aria-labelledby="tab-jadwal" hidden>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Jadwal Piket Mingguan</h2>
+              <p class="card-desc">Giliran siram pagi dan sore anggota KWT setiap hari</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm no-print" id="btn-print-schedule">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span>Cetak jadwal tempel</span>
+            </button>
+          </div>
+
+          <div id="schedule-grid" class="schedule-grid"></div>
+        </div>
+
+        <div class="manage-grid no-print">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daftar Anggota KWT</h2>
+                <p class="card-desc">Nama ibu-ibu anggota yang ikut jadwal piket</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-member">Tambah anggota</button>
+            </div>
+            <div id="member-list-container" class="list-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daftar Blok / Bedeng Tanaman</h2>
+                <p class="card-desc">Kelola petak lahan dan jenis tanaman di kebun</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-plot">Tambah bedeng</button>
+            </div>
+            <div id="plot-list-container" class="list-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RIWAYAT LOG & REKAP KONDISI AIR -->
+      <section id="panel-rekap" class="panel" role="tabpanel" aria-labelledby="tab-rekap" hidden>
+        <div class="card no-print">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Rekap Air &amp; Riwayat Siram</h2>
+              <p class="card-desc">Ringkasan pemakaian air kebun dan arsip laporan bulanan</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-export-logs">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Unduh CSV catatan</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-schedule">Unduh CSV jadwal</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-report">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span>Cetak</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-grid cols-3">
+            <div class="field">
+              <label for="recap-month">Periode bulan</label>
+              <div class="inline-row">
+                <input id="recap-month" type="month" class="input">
+                <button type="button" class="btn btn-secondary" id="btn-recap-all">Semua</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="recap-status">Kondisi air</label>
+              <select id="recap-status" class="select">
+                <option value="ALL">Semua kondisi</option>
+                <option value="LANCAR">Lancar</option>
+                <option value="TERBATAS">Terbatas</option>
+                <option value="KERING">Kering</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="recap-plot">Filter bedeng</label>
+              <select id="recap-plot" class="select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid kpi-grid-recap">
+          <div class="kpi-card kpi-card-featured">
+            <p class="kpi-label">Total sesi penyiraman</p>
+            <p class="kpi-value is-green num" id="recap-kpi-sesi">0</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Total durasi</p>
+            <p class="kpi-value num" id="recap-kpi-durasi">0 mnt</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Estimasi air</p>
+            <p class="kpi-value num" id="recap-kpi-liter">0 L</p>
+          </div>
+          <div class="kpi-card">
+            <p class="kpi-label">Air terbatas / kering</p>
+            <p class="kpi-value num" id="recap-kpi-alert">0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Proporsi Kondisi Air</h2>
+              <p class="card-desc" id="recap-period-label">Memuat periode</p>
+            </div>
+          </div>
+          <div id="recap-share-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Rekap Penyiraman per Bedeng</h2>
+            </div>
+          </div>
+          <div id="recap-plots-container"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Riwayat Log Lengkap</h2>
+            </div>
+          </div>
+          <div id="recap-logs-container"></div>
+        </div>
+
+        <div class="card no-print">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Database Google Sheets &amp; Cadangan</h2>
+              <p class="card-desc">Hubungkan ke Google Sheets milik KWT/Desa agar data aman dan mudah dibuka bersama</p>
+            </div>
+          </div>
+
+          <form id="form-settings" class="form-stack" novalidate>
+            <div class="field">
+              <label for="settings-url">URL Web App Google Apps Script</label>
+              <input id="settings-url" type="url" class="input" placeholder="https://script.google.com/macros/s/.../exec">
+              <p class="helper">Kosongkan untuk tetap memakai data di perangkat ini. Panduan lengkap tersedia di file <code>PANDUAN-SETUP.md</code>.</p>
+            </div>
+            <div class="field">
+              <label for="settings-token">Token keamanan (opsional)</label>
+              <input id="settings-token" type="text" class="input" placeholder="Samakan dengan SECRET_TOKEN di Code.gs">
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn btn-primary btn-sm">Simpan pengaturan</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-now">Sinkronkan sekarang</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-push-all">Unggah semua data lokal</button>
+            </div>
+          </form>
+
+          <hr class="divider">
+
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-backup-json">Ekspor cadangan JSON</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset-seed">Muat ulang data contoh</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="print-footer" aria-hidden="true">
+    <div>
+      <p>Mengetahui,</p>
+      <p>Ketua KWT</p>
+      <div class="print-sign-space"></div>
+      <p>( ________________________ )</p>
+    </div>
+    <div>
+      <p id="print-date-place">Sindangjawa, .......................</p>
+      <p>Koordinator Kebun</p>
+      <div class="print-sign-space"></div>
+      <p>( ________________________ )</p>
+    </div>
+  </div>
+
+  <!-- MODAL: UBAH JADWAL PIKET HARI -->
+  <dialog id="dialog-schedule" class="modal" aria-labelledby="dialog-schedule-title">
+    <form id="form-schedule" method="dialog" novalidate>
+      <div class="modal-header">
+        <h2 id="dialog-schedule-title" class="card-title">Atur Piket</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="dialog-schedule" aria-label="Tutup jendela">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="schedule-edit-day">
+
+        <div class="schedule-edit-block">
+          <h3 class="sub-heading">Piket Pagi</h3>
+          <div class="field">
+            <label>Petugas pagi</label>
+            <div id="sched-pagi-members" class="checkbox-grid"></div>
+          </div>
+          <div class="field">
+            <label>Bedeng tugas pagi</label>
+            <div id="sched-pagi-plots" class="checkbox-grid"></div>
+          </div>
+          <div class="field">
+            <label for="sched-pagi-note">Catatan pagi (opsional)</label>
+            <input id="sched-pagi-note" type="text" class="input" placeholder="Misal: cek kran toren">
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="schedule-edit-block">
+          <h3 class="sub-heading">Piket Sore</h3>
+          <div class="field">
+            <label>Petugas sore</label>
+            <div id="sched-sore-members" class="checkbox-grid"></div>
+          </div>
+          <div class="field">
+            <label>Bedeng tugas sore</label>
+            <div id="sched-sore-plots" class="checkbox-grid"></div>
+          </div>
+          <div class="field">
+            <label for="sched-sore-note">Catatan sore (opsional)</label>
+            <input id="sched-sore-note" type="text" class="input" placeholder="Misal: siram polybag secukupnya">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="dialog-schedule">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan jadwal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: TAMBAH / EDIT ANGGOTA KWT -->
+  <dialog id="dialog-member" class="modal" aria-labelledby="dialog-member-title">
+    <form id="form-member" method="dialog" novalidate>
+      <div class="modal-header">
+        <h2 id="dialog-member-title" class="card-title">Tambah Anggota KWT</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="dialog-member" aria-label="Tutup jendela">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="member-edit-id">
+        <div class="field">
+          <label for="member-name">Nama lengkap anggota <span class="req">*</span></label>
+          <input id="member-name" type="text" class="input" required placeholder="Misal: Ibu Hj. Maryam">
+          <p id="member-name-error" class="field-error" hidden></p>
+        </div>
+        <div class="field-grid cols-2">
+          <div class="field">
+            <label for="member-rt">RT</label>
+            <select id="member-rt" class="select">
+              <option value="RT 01">RT 01</option>
+              <option value="RT 02">RT 02</option>
+              <option value="RT 03">RT 03</option>
+              <option value="RT 04">RT 04</option>
+              <option value="RT 05">RT 05</option>
+              <option value="RT 06">RT 06</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="member-hp">Nomor HP / WA (opsional)</label>
+            <input id="member-hp" type="tel" inputmode="tel" class="input" placeholder="0812xxxxxxxx">
+          </div>
+        </div>
+        <div class="field">
+          <label class="checkbox-row">
+            <input id="member-active" type="checkbox" checked class="checkbox-input">
+            <span>Aktif (muncul di pilihan petugas &amp; jadwal piket)</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="dialog-member">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan anggota</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: TAMBAH / EDIT BEDENG TANAMAN -->
+  <dialog id="dialog-plot" class="modal" aria-labelledby="dialog-plot-title">
+    <form id="form-plot" method="dialog" novalidate>
+      <div class="modal-header">
+        <h2 id="dialog-plot-title" class="card-title">Tambah Bedeng / Blok</h2>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-dialog="dialog-plot" aria-label="Tutup jendela">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="plot-edit-id">
+        <div class="field">
+          <label for="plot-name">Nama bedeng / blok <span class="req">*</span></label>
+          <input id="plot-name" type="text" class="input" required placeholder="Misal: Bedeng D">
+          <p id="plot-name-error" class="field-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="plot-crop">Jenis tanaman</label>
+          <input id="plot-crop" type="text" class="input" placeholder="Misal: Sawi &amp; tomat">
+        </div>
+        <div class="field">
+          <label class="checkbox-row">
+            <input id="plot-active" type="checkbox" checked class="checkbox-input">
+            <span>Aktif (tampil di formulir penyiraman)</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="dialog-plot">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan bedeng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL: KONFIRMASI -->
+  <dialog id="dialog-confirm" class="modal" aria-labelledby="dialog-confirm-title">
+    <div class="modal-header">
+      <h2 id="dialog-confirm-title" class="card-title">Konfirmasi</h2>
+    </div>
+    <div class="modal-body">
+      <p id="dialog-confirm-message"></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-close-dialog="dialog-confirm">Batal</button>
+      <button type="button" class="btn btn-danger" id="btn-confirm-yes">Ya, lanjutkan</button>
+    </div>
+  </dialog>
+
+  <div class="toast-container no-print" aria-live="polite" aria-atomic="true">
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
